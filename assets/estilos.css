@@ -586,3 +586,219 @@ fieldset { border: 0; margin: 0; padding: 0; }
   .banda.con-isotipo .banda-lado { align-items: stretch; }
   .isotipo { width: min(100%, 440px); align-self: center; }
 }
+
+/* =========================================================
+   Tablet y celular: ritmo compacto, carriles que se deslizan de lado
+   y letras, tarjetas y figuras a escala de pantalla pequeña.
+   ========================================================= */
+
+/* Carril horizontal reutilizable (catálogo, pasos, razones, tienda) */
+@media (max-width: 920px) {
+  .seccion { padding-block: 32px; }
+  .bloque { padding-bottom: 32px; }
+  .portada-rejilla { padding-block: 4px 32px; }
+  .titulo { font-size: clamp(32px, 6vw, 48px); }
+  .encabezado { margin-bottom: 18px; }
+
+  /* Catálogo: categorías compactas y muebles en fila deslizable */
+  .categoria > summary { min-height: 62px; padding: 12px 14px 12px 22px; font-size: clamp(22px, 3.4vw, 28px); }
+  .categoria > summary > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+  .categoria > summary .flecha { width: 38px; height: 38px; padding: 9px; }
+  .categoria-cuerpo { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(210px, 36%); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 14px; scrollbar-width: none; padding: 2px 14px 16px; }
+  .categoria-cuerpo::-webkit-scrollbar { display: none; }
+  .mueble { scroll-snap-align: start; border-radius: 26px; padding: 10px 10px 16px; }
+  .mueble .foto { aspect-ratio: 4 / 3; border-radius: 18px; }
+  .mueble h3 { font-size: 22px; }
+  .mueble p { font-size: 13px; }
+
+  /* Tarjetas de servicios: se ve más de una a la vez */
+  .tarjetas { grid-auto-columns: minmax(230px, 42%); }
+  .tarjeta-servicio { gap: 12px; padding: 10px 10px 20px; border-radius: 30px; }
+  .tarjeta-servicio .foto { aspect-ratio: 4 / 3; border-radius: 22px; }
+  .tarjeta-servicio h3 { font-size: 24px; }
+  .tarjeta-servicio .ir i { width: 40px; height: 40px; }
+
+  /* Pasos y cajas más bajos */
+  .pasos-linea li { min-height: 190px; padding: 24px; }
+  .pasos-linea li::before { font-size: 56px; }
+  .pasos-linea strong { font-size: 24px; }
+  .caja { padding: 24px; min-height: 0; gap: 10px; }
+  .caja .icono { width: 32px; height: 32px; margin-bottom: 6px; }
+  .caja h3 { font-size: 24px; }
+
+  /* Figuras y escenas más pequeñas */
+  .portada-interior .bloque-trama { aspect-ratio: 16 / 7; }
+  .isotipo { width: min(100%, 340px); }
+  .banda h2 { font-size: clamp(36px, 6vw, 56px); }
+  .banda { gap: 20px; }
+  .foto-tarjeta { aspect-ratio: 16 / 9; }
+  .despiece { height: 170vh; }
+  .comparador { aspect-ratio: 16 / 10; }
+  .desplegables.grandes .desplegable > summary { min-height: 64px; font-size: 24px; }
+  .lema { font-size: clamp(52px, 9vw, 96px); }
+  .historia { margin-top: 24px; padding-top: 20px; }
+  .cifra { padding: 24px 28px; }
+  .cifra b { font-size: clamp(52px, 9vw, 80px); }
+  .frase { padding: 22px 28px; font-size: clamp(22px, 3.4vw, 28px); }
+  .cinta { padding-block: 18px; }
+  .cinta-pista li { font-size: clamp(22px, 3.4vw, 30px); padding: 0 24px; }
+  .mapa, .mapa-embebido iframe { min-height: 300px; }
+  .pasos-vertical li { min-height: 0; padding: 16px 20px; }
+  .pasos-vertical li::before { font-size: 34px; }
+  .ficha-datos div { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 12px 0; }
+
+  /* Pie más corto */
+  .pie-cierre { font-size: clamp(30px, 5vw, 52px); }
+  .pie-rejilla { margin-top: 28px; padding-top: 24px; gap: 22px; }
+  .pie-final { margin-top: 24px; }
+}
+
+/* Tablet: aprovechar el ancho con dos columnas donde cabe */
+@media (min-width: 621px) and (max-width: 920px) {
+  .portada-rejilla { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+  .portada h1 { font-size: clamp(44px, 6.6vw, 60px); }
+  .portada .intro { font-size: 16px; }
+  .portada-texto { gap: 22px; padding: 28px; }
+  .bloque-trama { aspect-ratio: auto; min-height: 340px; }
+  .portada-interior { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+  .portada-interior h1 { font-size: clamp(40px, 6vw, 54px); }
+  .portada-interior .bloque-trama { aspect-ratio: auto; min-height: 280px; }
+  .prueba, .antes-despues { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  .escena-mueble { aspect-ratio: auto; min-height: 380px; }
+  .comparador { aspect-ratio: auto; min-height: 340px; }
+  .despiece-pegado { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-rows: none; height: min(calc(100vh - 116px), 620px); }
+  .despiece-texto { padding: 26px; }
+  .piezas { display: grid; gap: 6px; }
+  .piezas li { padding: 7px 14px; font-size: 14px; }
+  .dos.preguntas-cubo { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); grid-template-areas: "texto lista" "cubo lista"; grid-template-rows: auto 1fr; }
+  .preguntas-cubo .desplegables { margin-top: 0; }
+  .cubo-marco { position: static; padding: 0 22px 22px; }
+  .escena-modular { position: sticky; top: 90px; aspect-ratio: 1 / 1; height: auto; max-height: 320px; }
+  .taller, .dos:not(.preguntas-cubo) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .rejilla-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .rejilla-4 { gap: 14px; }
+  .pie-rejilla { grid-template-columns: 1.1fr 1fr 1.3fr; }
+  .dos .formulario { grid-template-columns: minmax(0, 1fr); }
+  .dos .foto-tarjeta { aspect-ratio: auto; min-height: 300px; }
+  .banda.con-isotipo { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); align-items: end; }
+  .banda.con-isotipo .banda-lado { align-items: stretch; }
+  .banda.con-isotipo .isotipo { width: 100%; }
+}
+
+/* Celular */
+@media (max-width: 620px) {
+  :root { --r-tarjeta: 28px; }
+  body { font-size: 15px; }
+  .contenedor { padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); }
+  .seccion { padding-block: 24px; }
+  .bloque { padding-bottom: 24px; }
+  .portada-rejilla { gap: 12px; padding-block: 2px 24px; }
+  .cabecera-fila { min-height: 66px; }
+  .compacta .cabecera-fila { min-height: 58px; }
+  .logo-enlace svg { height: 36px; }
+  .boton-menu { width: 44px; height: 44px; }
+  .tarjeta { padding: 22px; }
+  .dos, .rejilla-3, .rejilla-4, .declaracion-rejilla, .prueba, .taller, .antes-despues, .portada-rejilla, .tarjetas-2 { gap: 12px; }
+  .desplegables { gap: 8px; }
+
+  /* Letras */
+  .titulo { font-size: clamp(28px, 8.6vw, 36px); }
+  .portada h1 { font-size: clamp(38px, 11.4vw, 46px); }
+  .portada-interior h1 { font-size: clamp(34px, 10vw, 42px); }
+  .portada .intro { font-size: 15px; }
+  .portada-texto { gap: 18px; padding: 22px; }
+  .portada-pie { gap: 16px; }
+  .lema { font-size: clamp(44px, 13vw, 56px); }
+  .banda h2 { font-size: clamp(30px, 9vw, 38px); margin-top: 12px; }
+  .banda p { margin-top: 12px; font-size: 14px; }
+  .banda { padding: 24px; }
+  .pie-cierre { font-size: clamp(26px, 8vw, 32px); }
+  .pie-tarjeta { padding: 26px 22px; }
+  .pie-rejilla ul { gap: 4px; font-size: 14px; }
+  .pie-rejilla svg { height: 38px; }
+  .tarjetas-2 .tarjeta-servicio h2 { font-size: clamp(28px, 8.4vw, 34px); }
+  .despiece-texto .titulo { font-size: 28px; }
+  .control output { font-size: 32px; }
+  .etiqueta, .miga { font-size: 12px; }
+  .nota { font-size: 13px; }
+  .desplegable > summary { min-height: 54px; padding: 12px 14px 12px 20px; font-size: 15px; }
+  .desplegable > summary::after { width: 30px; height: 30px; }
+  .desplegable-cuerpo { padding: 0 20px 18px; font-size: 14px; }
+  .desplegables.grandes .desplegable > summary { min-height: 56px; font-size: 21px; }
+
+  /* Botones y controles */
+  .boton { min-height: 46px; padding: 10px 20px; font-size: 15px; }
+  .acciones { gap: 8px; }
+  .chip { min-height: 38px; padding: 6px 12px; font-size: 13px; }
+  .opcion { min-height: 40px; padding: 6px 14px; font-size: 14px; }
+  input[type="text"], input[type="search"], select, textarea { min-height: 50px; padding: 12px 20px; font-size: 16px; }
+  .formulario { gap: 12px; }
+
+  /* Subnavegación de portada en una sola fila deslizable */
+  .subnav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -22px; padding-inline: 22px; scroll-padding-inline: 22px; }
+  .subnav::-webkit-scrollbar { display: none; }
+  .subnav a { flex: none; min-height: 38px; padding: 6px 14px; font-size: 14px; white-space: nowrap; }
+
+  /* Carriles: catálogo, servicios, pasos, razones y tienda */
+  .categoria { border-radius: 24px; }
+  .categoria > summary { min-height: 54px; padding: 10px 10px 10px 18px; gap: 8px; font-size: 21px; }
+  .categoria > summary .cuenta { font-size: 12px; padding: 3px 10px; }
+  .categoria > summary .flecha { width: 34px; height: 34px; padding: 8px; }
+  .categoria-cuerpo { grid-auto-columns: 74%; padding: 2px 10px 12px; scroll-padding-inline: 10px; gap: 10px; }
+  .mueble h3 { font-size: 20px; }
+  .buscador { margin-bottom: 14px; }
+  .tarjetas { grid-auto-columns: 72%; gap: 12px; margin-inline: -14px; padding-inline: 14px; scroll-padding-inline: 14px; }
+  .tarjetas.tarjetas-2 { margin-inline: 0; padding-inline: 0; }
+  .tarjeta-servicio h3 { font-size: 21px; }
+  .tarjeta-servicio p { font-size: 14px; }
+  .pasos-linea:not(.pasos-vertical), .rejilla-3, .tienda { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -14px; padding: 0 14px 2px; scroll-padding-inline: 14px; }
+  .pasos-linea:not(.pasos-vertical)::-webkit-scrollbar, .rejilla-3::-webkit-scrollbar, .tienda::-webkit-scrollbar { display: none; }
+  .pasos-linea:not(.pasos-vertical) > li, .rejilla-3 > *, .tienda > * { scroll-snap-align: start; }
+  .pasos-linea li { min-height: 150px; padding: 20px; gap: 6px; }
+  .pasos-linea li::before { font-size: 44px; }
+  .pasos-linea strong { font-size: 21px; }
+  .pasos-linea p { font-size: 14px; }
+  .pasos-vertical li { min-height: 0; padding: 14px 18px; }
+  .pasos-vertical li::before { font-size: 30px; }
+  .caja { padding: 20px; border-radius: 26px; }
+  .caja h3 { font-size: 21px; }
+  .rejilla-4 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  .rejilla-4 .caja { padding: 18px 16px; }
+  .rejilla-4 .caja h3 { font-size: 19px; }
+  .rejilla-4 .caja .valor { font-size: 14px; }
+  .rejilla-4 .caja .boton { min-height: 40px; padding: 8px 14px; font-size: 14px; }
+  .rejilla-4 .caja:has([data-config="correo"]) { grid-column: 1 / -1; }
+  .producto { border-radius: 28px; }
+  .producto h3 { font-size: 21px; }
+  .producto .precio { font-size: 26px; }
+  .filtros { gap: 10px; }
+  .filtros .campo { min-width: 0; flex: 1 1 160px; }
+
+  /* Figuras y escenas */
+  .bloque-trama { aspect-ratio: 4 / 3; }
+  .portada-interior .bloque-trama { aspect-ratio: 16 / 8; }
+  .escena-mueble { aspect-ratio: 16 / 11; }
+  .comparador { aspect-ratio: 4 / 3; }
+  .foto-tarjeta { aspect-ratio: 16 / 10; }
+  .isotipo { width: min(100%, 270px); }
+  .despiece { height: 150vh; }
+  .despiece-pegado { top: 72px; height: min(calc(100vh - 88px), 600px); }
+  .despiece-texto { padding: 18px 20px; gap: 6px; }
+  .escena-modular { height: min(24vh, 180px); border-radius: 20px; }
+  .cubo-marco { top: 62px; padding: 0 12px 12px; }
+  .cifras { gap: 10px; }
+  .cifra { padding: 18px 20px; border-radius: 26px; gap: 10px; }
+  .cifra > span { font-size: 13px; }
+  .cifra b { font-size: clamp(40px, 12vw, 52px); }
+  .frase { padding: 18px 22px; font-size: 21px; }
+  .historia { gap: 12px; }
+  .historia p { font-size: 14px; }
+  .cinta { padding-block: 14px; }
+  .cinta-pista li { font-size: 21px; padding: 0 18px; }
+  .ficha-datos div { padding: 10px 0; }
+  .mapa, .mapa-embebido iframe { min-height: 240px; }
+  .aviso-3d { padding: 18px; gap: 12px; }
+  .linea-servicio { padding: 14px 18px; }
+  .flotante { min-height: 48px; padding: 12px; }
+  .flotante svg { width: 20px; height: 20px; }
+}

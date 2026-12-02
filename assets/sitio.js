@@ -84,10 +84,13 @@
     var tarjetas = [];
     var categorias = [];
 
-    datos.forEach(function (cat) {
+    // En tablet y celular la primera categoría llega abierta para que se vea el carril de muebles.
+    var abrirPrimera = window.matchMedia && window.matchMedia("(max-width: 920px)").matches;
+    datos.forEach(function (cat, n) {
       var det = document.createElement("details");
       det.className = "categoria";
       det.id = "cat-" + cat.id;
+      if (abrirPrimera && n === 0) det.open = true;
 
       var sum = document.createElement("summary");
       var nombre = document.createElement("span");
